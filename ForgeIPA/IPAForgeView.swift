@@ -421,14 +421,15 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingNewProject = false } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Create") {
+                    Button(action: {
                         do {
                             let project = try workspace.createProject(named: newName)
                             selectedProjectID = project.id
                             selectedPath = "Sources/ContentView.swift"
                             showingNewProject = false
                         } catch { presentError(error) }
-                    }.disabled(newName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }) { Text("Create") }
+                    .disabled(newName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }.presentationDetents([.medium])
@@ -449,14 +450,15 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { showingNewItem = false } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Create") {
+                    Button(action: {
                         guard let project = selectedProject else { return }
                         do {
                             let node = try workspace.createItem(in: project, named: newName, parent: newItemParent, directory: createDirectory)
                             selectedPath = node.isDirectory ? nil : node.path
                             showingNewItem = false
                         } catch { presentError(error) }
-                    }.disabled(newName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }) { Text("Create") }
+                    .disabled(newName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
         }.presentationDetents([.medium])
