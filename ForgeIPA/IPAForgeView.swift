@@ -246,7 +246,7 @@ struct ContentView: View {
                                         .frame(maxWidth: .infinity, alignment: .leading)
                                 }.buttonStyle(.plain)
                                 Menu {
-                                    Button("Rename", systemImage: "pencil") { rename(node, in: selectedProject!) }
+                                    Button { rename(node, in: selectedProject!) } label: { Label("Rename", systemImage: "pencil") }
                                     Button(role: .destructive) {
                                         do {
                                             try workspace.delete(node, in: selectedProject!)
