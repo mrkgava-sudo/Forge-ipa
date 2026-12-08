@@ -17,9 +17,10 @@ extension ForgeWorkspace {
         let buildRoot = documents.appendingPathComponent("IPA-forge/Builds", isDirectory: true)
         try manager.createDirectory(at: buildRoot, withIntermediateDirectories: true)
 
-        let payload = buildRoot.appendingPathComponent("Payload-\(UUID().uuidString)", isDirectory: true)
+        let workDirectory = buildRoot.appendingPathComponent("Work-\(UUID().uuidString)", isDirectory: true)
+        let payload = workDirectory.appendingPathComponent("Payload", isDirectory: true)
         try manager.createDirectory(at: payload, withIntermediateDirectories: true)
-        defer { try? manager.removeItem(at: payload) }
+        defer { try? manager.removeItem(at: workDirectory) }
 
         let stagedApp = payload.appendingPathComponent(appURL.lastPathComponent)
         try manager.copyItem(at: appURL, to: stagedApp)
