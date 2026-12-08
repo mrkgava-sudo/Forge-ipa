@@ -1,19 +1,28 @@
-# Forge IPA
+# IPA-forge
 
-Local iOS IPA / Unity IL2CPP package inspector.
+A local iPhone workspace for managing Swift project files and packaging precompiled iOS app bundles into IPA archives.
 
-## Current scope
-- Import an IPA from Files.
-- Enforce a 4 GiB input-file limit.
-- Extract archive entries locally using ZIPFoundation.
+## Local workspace
+- Projects and source files are stored in the app's Documents directory under `IPA-forge/Projects`.
+- Create projects, source files and nested folders.
+- Import files from the iOS Files app.
+- Edit UTF-8 text files in the built-in editor; changes are written to disk.
+- Rename and delete project items.
+
+## Local IPA builder
+- Import an already compiled `.app` bundle from Files.
+- Validate `Info.plist` and the declared executable.
+- Package the app into the required `Payload/<App>.app` structure.
+- Create an IPA archive locally using ZIPFoundation.
+- Export the resulting IPA with the iOS share sheet.
+
+**Important:** this builder packages an existing compiled app bundle. It does not compile Swift/Objective-C source code and does not sign the resulting IPA. A standard iPhone app does not have the Xcode iOS SDK/toolchain needed to compile arbitrary iOS apps locally.
+
+## Existing IPA analyzer
+The original Forge IPA analyzer remains in the project:
+- Import and inspect IPA archives.
 - Detect common Unity markers and `global-metadata.dat`.
-- Validate the IL2CPP metadata sanity value and report metadata version plus known header section offsets/counts.
-- Export a JSON report.
+- Validate IL2CPP metadata headers and export a JSON report.
 
-## Accuracy and safety
-Reported offsets are offsets inside the metadata file, not runtime memory addresses or guaranteed method offsets. Runtime addresses depend on the exact binary, architecture, load address and build. This project does not bypass DRM, anti-cheat, app sandboxing or signing protections.
-
-## Build
-GitHub Actions builds an unsigned iOS app and packages it as an unsigned IPA artifact. To install on a device, sign it with a certificate/profile using your own trusted signing workflow.
-
-The Xcode project is generated from `project.yml` using XcodeGen.
+## Build the IPA-forge app
+GitHub Actions uses Xcode 16 on `macos-15`, XcodeGen and ZIPFoundation to build an unsigned app and publish an unsigned IPA artifact. The app itself uses iOS 16 or later.
