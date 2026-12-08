@@ -1,7 +1,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-struct ContentView: View {
+struct LegacyDumperView: View {
     @StateObject private var model = DumperModel()
     @State private var showingImporter = false
     @State private var selectedTab = 0
